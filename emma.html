@@ -1,0 +1,410 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>هل انتي Emma؟ 👀✨</title>
+    <!-- تحميل خط Tajawal من Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800;900&display=swap" rel="stylesheet">
+    <!-- تحميل Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        tajawal: ['Tajawal', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* خلفية متدرجة ناعمة متحركة بألوان باستيل */
+        body {
+            font-family: 'Tajawal', sans-serif;
+            background: linear-gradient(-45deg, #ffe4e6, #f3e8ff, #fef3c7, #fbcfe8, #ede9fe);
+            background-size: 400% 400%;
+            animation: gradientBG 15s ease infinite;
+            overflow: hidden;
+            touch-action: manipulation;
+        }
+
+        @keyframes gradientBG {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        /* تأثير الزجاج (Glassmorphism) */
+        .glass-card {
+            background: rgba(255, 255, 255, 0.72);
+            backdrop-filter: blur(18px);
+            -webkit-backdrop-filter: blur(18px);
+            border: 2px solid rgba(255, 255, 255, 0.85);
+            box-shadow: 0 25px 50px -12px rgba(244, 114, 182, 0.25), 0 0 0 1px rgba(255, 255, 255, 0.5) inset;
+        }
+
+        /* حركات الإيموجي العائمة في الخلفية */
+        .bg-particle {
+            position: fixed;
+            bottom: -10vh;
+            pointer-events: none;
+            z-index: 0;
+            animation: floatUp linear infinite;
+            opacity: 0.65;
+            user-select: none;
+        }
+
+        @keyframes floatUp {
+            0% {
+                transform: translateY(0) rotate(0deg) scale(0.8);
+                opacity: 0;
+            }
+            15% {
+                opacity: 0.7;
+            }
+            85% {
+                opacity: 0.7;
+            }
+            100% {
+                transform: translateY(-120vh) rotate(360deg) scale(1.1);
+                opacity: 0;
+            }
+        }
+
+        /* حركة انفجار الإيموجي عند اختيار "اي انا" */
+        .burst-emoji {
+            position: fixed;
+            pointer-events: none;
+            z-index: 50;
+            font-size: 2rem;
+            animation: burstOut 1.4s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+            user-select: none;
+        }
+
+        @keyframes burstOut {
+            0% {
+                transform: translate(-50%, -50%) scale(0.3);
+                opacity: 1;
+            }
+            100% {
+                transform: translate(calc(-50% + var(--tx)), calc(-50% + var(--ty))) rotate(var(--rot)) scale(1.3);
+                opacity: 0;
+            }
+        }
+
+        /* حركة الدخول للبطاقات */
+        @keyframes popIn {
+            0% {
+                opacity: 0;
+                transform: scale(0.88) translateY(15px);
+            }
+            100% {
+                opacity: 1;
+                transform: scale(1) translateY(0);
+            }
+        }
+
+        .screen-enter {
+            animation: popIn 0.45s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+        }
+
+        /* حركة الاهتزاز عند اختيار "لا" */
+        @keyframes cardShake {
+            0%, 100% { transform: translateX(0); }
+            15% { transform: translateX(-10px) rotate(-1deg); }
+            30% { transform: translateX(10px) rotate(1deg); }
+            45% { transform: translateX(-8px) rotate(-0.8deg); }
+            60% { transform: translateX(8px) rotate(0.8deg); }
+            75% { transform: translateX(-4px); }
+            90% { transform: translateX(4px); }
+        }
+
+        .shake-it {
+            animation: cardShake 0.6s ease-in-out;
+        }
+
+        /* اهتزاز زر "لا" عند التمرير عليه */
+        .btn-no:hover {
+            animation: miniShake 0.4s ease-in-out;
+        }
+
+        @keyframes miniShake {
+            0%, 100% { transform: translateX(0); }
+            25% { transform: translateX(-4px); }
+            50% { transform: translateX(4px); }
+            75% { transform: translateX(-3px); }
+        }
+
+        /* ارتداد زر "اي انا" عند التمرير عليه */
+        .btn-yes:hover {
+            transform: scale(1.06) translateY(-2px);
+        }
+
+        /* حركات الملصقات المضحكة */
+        @keyframes floatGentle {
+            0%, 100% { transform: translateY(0) rotate(0deg); }
+            50% { transform: translateY(-8px) rotate(4deg); }
+        }
+
+        @keyframes bounceFunny {
+            0%, 100% { transform: translateY(0) scale(1); }
+            50% { transform: translateY(-10px) scale(1.12); }
+        }
+
+        @keyframes wiggle {
+            0%, 100% { transform: rotate(-6deg); }
+            50% { transform: rotate(6deg); }
+        }
+
+        .animate-float-gentle { animation: floatGentle 3s ease-in-out infinite; }
+        .animate-bounce-funny { animation: bounceFunny 1.6s ease-in-out infinite; }
+        .animate-wiggle { animation: wiggle 1.2s ease-in-out infinite; }
+
+        /* تأخير الحركات للملصقات */
+        .delay-1 { animation-delay: 0.1s; }
+        .delay-2 { animation-delay: 0.25s; }
+        .delay-3 { animation-delay: 0.4s; }
+        .delay-4 { animation-delay: 0.55s; }
+        .delay-5 { animation-delay: 0.7s; }
+        .delay-6 { animation-delay: 0.85s; }
+    </style>
+</head>
+<body class="min-h-screen w-full flex items-center justify-center p-4 sm:p-6 relative">
+
+    <!-- حاوية القلوب واللمعات العائمة في الخلفية -->
+    <div id="bg-particles" class="fixed inset-0 pointer-events-none z-0 overflow-hidden"></div>
+
+    <!-- البطاقة الزجاجية المركزية -->
+    <main id="main-card" class="glass-card relative z-10 w-full max-w-md sm:max-w-lg rounded-[2rem] p-6 sm:p-10 text-center transition-all duration-300">
+
+        <!-- الشاشة الأولى: السؤال الرئيسي -->
+        <section id="screen-question" class="screen-enter flex flex-col items-center">
+            <!-- شارة لطيفة -->
+            <span class="inline-block px-4 py-1.5 rounded-full bg-rose-100/80 text-rose-500 text-sm font-bold mb-5 shadow-sm border border-rose-200/60">
+                سؤال مهم جداً 🤭
+            </span>
+
+            <!-- السؤال الرئيسي -->
+            <h1 class="text-3xl sm:text-4xl font-black text-rose-950 mb-8 tracking-tight leading-snug">
+                هل انتي <span class="text-transparent bg-clip-text bg-gradient-to-l from-rose-500 to-purple-500">Emma</span>؟
+            </h1>
+
+            <!-- أزرار الإجابة -->
+            <div class="flex flex-col sm:flex-row items-center justify-center gap-4 w-full">
+                <button 
+                    onclick="showYesScreen(event)"
+                    class="btn-yes w-full sm:w-auto flex-1 px-8 py-4 rounded-full bg-gradient-to-l from-rose-400 via-pink-500 to-rose-500 text-white font-extrabold text-xl shadow-lg shadow-pink-300/60 hover:shadow-xl hover:shadow-pink-400/60 active:scale-95 transition-all duration-200 cursor-pointer flex items-center justify-center gap-2 border-2 border-white/40">
+                    <span>اي انا</span>
+                    <span class="text-2xl">🙈</span>
+                </button>
+
+                <button 
+                    onclick="showNoScreen()"
+                    class="btn-no w-full sm:w-auto flex-1 px-8 py-4 rounded-full bg-purple-100/90 hover:bg-purple-200/90 text-slate-700 font-extrabold text-xl shadow-md active:scale-95 transition-all duration-200 cursor-pointer flex items-center justify-center gap-2 border-2 border-white/70">
+                    <span>لا</span>
+                    <span class="text-2xl">🤨</span>
+                </button>
+            </div>
+        </section>
+
+        <!-- الشاشة الثانية: إذا اختارت "اي انا" -->
+        <section id="screen-yes" class="hidden flex-col items-center">
+            <!-- مجموعة ملصقات مضحكة كبيرة في الأعلى -->
+            <div class="flex items-center justify-center gap-2 sm:gap-3 text-5xl sm:text-6xl mb-6 select-none">
+                <span class="animate-bounce-funny">🙈</span>
+                <span class="animate-bounce-funny delay-1">😳</span>
+                <span class="animate-bounce-funny delay-2">✨</span>
+            </div>
+
+            <!-- الرسالة الرئيسية -->
+            <div class="bg-gradient-to-br from-rose-50/90 to-purple-50/90 border-2 border-pink-200/70 rounded-3xl p-5 sm:p-6 mb-7 shadow-inner w-full">
+                <h2 class="text-2xl sm:text-3xl font-black text-rose-600 leading-relaxed">
+                    لايمتتت بدي ضلل عم اتطلع فيكي واقعد لمح يعني استحي
+                </h2>
+            </div>
+
+            <!-- زر الرجوع -->
+            <button 
+                onclick="goBack()"
+                class="px-7 py-3 rounded-full bg-white/80 hover:bg-white text-rose-500 font-bold text-lg shadow-sm hover:shadow-md border border-rose-200 active:scale-95 transition-all duration-200 cursor-pointer flex items-center gap-2">
+                <span>رجوع</span>
+                <span>↩️</span>
+            </button>
+        </section>
+
+        <!-- الشاشة الثالثة: إذا اختارت "لا 🤨" -->
+        <section id="screen-no" class="hidden flex-col items-center">
+            <!-- صف علوي من ملصقات الشك -->
+            <div class="flex justify-center gap-2 text-3xl sm:text-4xl mb-3 select-none">
+                <span class="animate-wiggle">🤨</span>
+                <span class="animate-wiggle delay-2">🤨</span>
+                <span class="animate-wiggle delay-4">🤨</span>
+            </div>
+
+            <!-- النص العريض الدرامي -->
+            <h2 class="text-4xl sm:text-5xl font-black text-rose-600 mb-5 drop-shadow-sm tracking-tight animate-bounce-funny">
+                ليشش الكذببب !!
+            </h2>
+
+            <!-- شبكة مليئة بملصقات 🤨 المضحكة -->
+            <div class="grid grid-cols-5 sm:grid-cols-6 gap-2 sm:gap-3 bg-white/50 rounded-3xl p-4 mb-5 border border-purple-200/60 w-full select-none shadow-inner items-center justify-items-center">
+                <span class="text-2xl sm:text-3xl -rotate-6 animate-wiggle">🤨</span>
+                <span class="text-3xl sm:text-4xl rotate-6 animate-wiggle delay-1">🤨</span>
+                <span class="text-2xl sm:text-3xl -rotate-3 animate-wiggle delay-2">🤨</span>
+                <span class="text-3xl sm:text-4xl rotate-12 animate-wiggle delay-3">🤨</span>
+                <span class="text-2xl sm:text-3xl -rotate-12 animate-wiggle delay-4">🤨</span>
+                <span class="text-3xl sm:text-4xl rotate-3 animate-wiggle delay-5">🤨</span>
+                <span class="text-3xl sm:text-4xl rotate-6 animate-wiggle delay-1">🤨</span>
+                <span class="text-2xl sm:text-3xl -rotate-6 animate-wiggle delay-2">🤨</span>
+                <span class="text-3xl sm:text-4xl rotate-3 animate-wiggle delay-3">🤨</span>
+                <span class="text-2xl sm:text-3xl -rotate-12 animate-wiggle delay-4">🤨</span>
+                <span class="text-3xl sm:text-4xl rotate-12 animate-wiggle delay-2">🤨</span>
+                <span class="text-2xl sm:text-3xl -rotate-3 animate-wiggle delay-5">🤨</span>
+                <span class="hidden sm:inline text-3xl rotate-6 animate-wiggle delay-1">🤨</span>
+                <span class="hidden sm:inline text-2xl -rotate-6 animate-wiggle delay-3">🤨</span>
+                <span class="hidden sm:inline text-3xl -rotate-12 animate-wiggle delay-2">🤨</span>
+                <span class="hidden sm:inline text-2xl rotate-12 animate-wiggle delay-4">🤨</span>
+                <span class="hidden sm:inline text-3xl rotate-3 animate-wiggle delay-1">🤨</span>
+                <span class="hidden sm:inline text-2xl -rotate-3 animate-wiggle delay-5">🤨</span>
+            </div>
+
+            <!-- صندوق الملاحظة اللطيف -->
+            <div class="w-full bg-amber-50/90 border-2 border-dashed border-amber-300 rounded-2xl px-5 py-3.5 mb-6 shadow-sm">
+                <p class="text-lg sm:text-xl font-extrabold text-amber-800">
+                    خليكي حبابة
+                </p>
+            </div>
+
+            <!-- زر الرجوع -->
+            <button 
+                onclick="goBack()"
+                class="px-8 py-3.5 rounded-full bg-gradient-to-l from-slate-700 to-slate-800 hover:from-slate-800 hover:to-slate-900 text-white font-bold text-lg shadow-lg active:scale-95 transition-all duration-200 cursor-pointer flex items-center gap-2 border-2 border-white/20">
+                <span>رجوع</span>
+                <span>↩️</span>
+            </button>
+        </section>
+
+    </main>
+
+    <script>
+        // إنشاء القلوب واللمعات العائمة في الخلفية
+        function createBackgroundParticles() {
+            const container = document.getElementById('bg-particles');
+            const emojis = ['💗', '💖', '✨', '💕', '🌸', '🎀', '💫', '🩷'];
+            const particleCount = 20;
+
+            for (let i = 0; i < particleCount; i++) {
+                const el = document.createElement('span');
+                el.className = 'bg-particle';
+                el.textContent = emojis[Math.floor(Math.random() * emojis.length)];
+                
+                // تحديد مواقع وأحجام وسرعات عشوائية
+                el.style.left = Math.random() * 100 + 'vw';
+                el.style.fontSize = (Math.random() * 1.2 + 1) + 'rem';
+                el.style.animationDuration = (Math.random() * 10 + 10) + 's';
+                el.style.animationDelay = (Math.random() * 10) + 's';
+                
+                container.appendChild(el);
+            }
+        }
+
+        // إطلاق انفجار من الإيموجي عند الضغط على "اي انا"
+        function triggerEmojiBurst(originX, originY) {
+            const emojis = ['🙈', '😳', '✨', '🥺', '💖'];
+            const count = 28;
+
+            for (let i = 0; i < count; i++) {
+                const el = document.createElement('span');
+                el.className = 'burst-emoji';
+                el.textContent = emojis[Math.floor(Math.random() * emojis.length)];
+                
+                // تحديد نقطة البداية
+                el.style.left = originX + 'px';
+                el.style.top = originY + 'px';
+
+                // حساب اتجاه الانفجار العشوائي
+                const angle = (Math.PI * 2 * i) / count + (Math.random() - 0.5) * 0.5;
+                const distance = Math.random() * 180 + 80;
+                const tx = Math.cos(angle) * distance;
+                const ty = Math.sin(angle) * distance - 40;
+                const rot = (Math.random() - 0.5) * 360;
+
+                el.style.setProperty('--tx', `${tx}px`);
+                el.style.setProperty('--ty', `${ty}px`);
+                el.style.setProperty('--rot', `${rot}deg`);
+
+                document.body.appendChild(el);
+
+                // حذف العنصر بعد انتهاء الحركة
+                setTimeout(() => {
+                    el.remove();
+                }, 1500);
+            }
+        }
+
+        // الانتقال إلى شاشة "اي انا"
+        function showYesScreen(event) {
+            const rect = event ? event.currentTarget.getBoundingClientRect() : null;
+            const x = rect ? rect.left + rect.width / 2 : window.innerWidth / 2;
+            const y = rect ? rect.top + rect.height / 2 : window.innerHeight / 2;
+
+            triggerEmojiBurst(x, y);
+
+            const qScreen = document.getElementById('screen-question');
+            const yScreen = document.getElementById('screen-yes');
+            const nScreen = document.getElementById('screen-no');
+
+            qScreen.classList.add('hidden');
+            nScreen.classList.add('hidden');
+            yScreen.classList.remove('hidden');
+            yScreen.classList.add('flex', 'screen-enter');
+        }
+
+        // الانتقال إلى شاشة "لا 🤨" مع حركة اهتزاز للبطاقة
+        function showNoScreen() {
+            const card = document.getElementById('main-card');
+            const qScreen = document.getElementById('screen-question');
+            const yScreen = document.getElementById('screen-yes');
+            const nScreen = document.getElementById('screen-no');
+
+            qScreen.classList.add('hidden');
+            yScreen.classList.add('hidden');
+            nScreen.classList.remove('hidden');
+            nScreen.classList.add('flex', 'screen-enter');
+
+            // إعادة تشغيل حركة الاهتزاز
+            card.classList.remove('shake-it');
+            void card.offsetWidth;
+            card.classList.add('shake-it');
+        }
+
+        // الرجوع إلى شاشة السؤال الرئيسي
+        function goBack() {
+            const qScreen = document.getElementById('screen-question');
+            const yScreen = document.getElementById('screen-yes');
+            const nScreen = document.getElementById('screen-no');
+            const card = document.getElementById('main-card');
+
+            card.classList.remove('shake-it');
+            yScreen.classList.add('hidden');
+            yScreen.classList.remove('flex');
+            nScreen.classList.add('hidden');
+            nScreen.classList.remove('flex');
+            
+            qScreen.classList.remove('hidden');
+            qScreen.classList.remove('screen-enter');
+            void qScreen.offsetWidth;
+            qScreen.classList.add('screen-enter');
+        }
+
+        // تشغيل الخلفية المتحركة عند تحميل الصفحة
+        window.addEventListener('DOMContentLoaded', () => {
+            createBackgroundParticles();
+        });
+    </script>
+</body>
+</html>
